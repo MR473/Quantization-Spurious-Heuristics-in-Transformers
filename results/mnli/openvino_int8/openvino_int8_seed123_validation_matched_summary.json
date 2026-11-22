@@ -1,0 +1,19 @@
+{
+  "model": "google-bert/bert-base-uncased",
+  "seed": 123,
+  "quantization": "openvino_nncf_int8_sym_weight_compression",
+  "device": "cpu",
+  "backend": "OpenVINO",
+  "split": "validation_matched",
+  "num_examples": 9815,
+  "checkpoint": "models/fp32/seed123/final",
+  "openvino_model": "models/experiment3_openvino/seed123/int8_sym.xml",
+  "int8_constant_nodes_at_export": 77,
+  "max_length": 128,
+  "batch_size": 32,
+  "threads": 8,
+  "inference_precision_hint": "f32",
+  "accuracy": 0.8488028527763627,
+  "correct_count": 8331,
+  "note": "Weight-only NNCF compression, not a TorchAO W8A8 equivalent. No recalibration/retraining."
+}
